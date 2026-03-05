@@ -1,0 +1,52 @@
+<div class="question-list-container">
+
+  <div class="list-header">
+    <h1 class="list-title">Questions Java</h1>
+    <p class="list-subtitle">{{ filteredQuestions.length }} question(s) · {{ selectedCategory || 'toutes catégories' }}</p>
+  </div>
+
+  <!-- Filtres -->
+  <div class="filters">
+    <input
+      type="text"
+      class="search-input"
+      placeholder="🔍 Rechercher..."
+      [(ngModel)]="searchKeyword"
+      (ngModelChange)="onSearchChange()"
+    />
+    <select class="filter-select" [(ngModel)]="selectedDifficulty" (ngModelChange)="onFilterChange()">
+      <option value="">Tous les niveaux</option>
+      <option *ngFor="let diff of difficulties" [value]="diff">
+        {{ difficultyLabels[diff] }}
+      </option>
+    </select>
+    <button class="reset-btn" (click)="resetFilters()" [disabled]="!selectedCategory && !selectedDifficulty && !searchKeyword">
+      Réinitialiser
+    </button>
+  </div>
+
+  <!-- Loader -->
+  <div class="loader" *ngIf="isLoading">
+    <span class="loader-dot"></span>
+    <span class="loader-dot"></span>
+    <span class="loader-dot"></span>
+    <span>Chargement...</span>
+  </div>
+
+  <!-- Erreur -->
+  <div class="error-message" *ngIf="errorMessage">⚠️ {{ errorMessage }}</div>
+
+  <!-- Liste -->
+  <ng-container *ngIf="!isLoading && !errorMessage">
+    <p class="no-results" *ngIf="filteredQuestions.length === 0">
+      Aucune question trouvée pour ces critères.
+    </p>
+    <div class="cards-list">
+      <app-question-card
+        *ngFor="let question of filteredQuestions"
+        [question]="question"
+      ></app-question-card>
+    </div>
+  </ng-container>
+
+</div>

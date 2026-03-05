@@ -1,0 +1,55 @@
+<div class="card" [ngClass]="{
+  'card--known':   status === 'KNOWN',
+  'card--unknown': status === 'UNKNOWN'
+}">
+
+  <div class="card-header">
+    <div class="badges">
+      <span class="badge category">{{ categoryLabels[question.category] }}</span>
+      <span class="badge difficulty" [ngClass]="question.difficulty.toLowerCase()">
+        {{ difficultyLabels[question.difficulty] }}
+      </span>
+    </div>
+    <!-- Indicateur de statut -->
+    <span class="status-indicator" *ngIf="status">
+      <span *ngIf="status === 'KNOWN'"  class="status known">✓ Maîtrisé</span>
+      <span *ngIf="status === 'UNKNOWN'" class="status unknown">✗ À revoir</span>
+    </span>
+  </div>
+
+  <h3 class="card-title">{{ question.title }}</h3>
+
+  <!-- Réponse -->
+  <div class="card-answer" *ngIf="revealed">
+    <p>{{ question.answer }}</p>
+    <pre *ngIf="question.codeExample"><code>{{ question.codeExample }}</code></pre>
+
+    <!-- Boutons progression -->
+    <div class="progress-actions">
+      <p class="progress-label">Est-ce que tu savais ?</p>
+      <div class="progress-btns">
+        <button
+          class="btn-known"
+          [class.active]="status === 'KNOWN'"
+          (click)="markAs('KNOWN')"
+        >
+          ✅ Je savais
+        </button>
+        <button
+          class="btn-unknown"
+          [class.active]="status === 'UNKNOWN'"
+          (click)="markAs('UNKNOWN')"
+        >
+          ❌ Je ne savais pas
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <div class="card-footer">
+    <button class="reveal-btn" [class.hide]="revealed" (click)="toggle()">
+      {{ revealed ? '▲ Masquer' : '▼ Voir la réponse' }}
+    </button>
+  </div>
+
+</div>

@@ -1,0 +1,64 @@
+<div class="play-container">
+
+  <!-- Header : progression + chrono -->
+  <div class="play-header">
+    <div class="session-progress">
+      <span class="progress-label">Question {{ currentIndex + 1 }} / {{ questions.length }}</span>
+      <div class="progress-track">
+        <div class="progress-fill" [style.width.%]="progress"></div>
+      </div>
+    </div>
+
+    <div class="timer" [style.color]="timerColor">
+      <svg class="timer-ring" viewBox="0 0 36 36">
+        <circle cx="18" cy="18" r="15" fill="none" stroke="var(--border)" stroke-width="2.5"/>
+        <circle
+          cx="18" cy="18" r="15"
+          fill="none"
+          [attr.stroke]="timerColor"
+          stroke-width="2.5"
+          stroke-linecap="round"
+          stroke-dasharray="94.2"
+          [attr.stroke-dashoffset]="94.2 - (94.2 * timerPercent / 100)"
+          transform="rotate(-90 18 18)"
+          style="transition: stroke-dashoffset 0.9s linear"
+        />
+      </svg>
+      <span class="timer-text">{{ formattedTime }}</span>
+    </div>
+  </div>
+
+  <!-- Question -->
+  <div class="question-card" *ngIf="currentQuestion">
+
+    <div class="question-badges">
+      <span class="badge cat">{{ currentQuestion.category }}</span>
+      <span class="badge diff" [ngClass]="currentQuestion.difficulty.toLowerCase()">
+        {{ currentQuestion.difficulty }}
+      </span>
+    </div>
+
+    <h2 class="question-title">{{ currentQuestion.title }}</h2>
+
+    <!-- Réponse cachée -->
+    <div class="answer-block" *ngIf="revealed">
+      <p>{{ currentQuestion.answer }}</p>
+      <pre *ngIf="currentQuestion.codeExample"><code>{{ currentQuestion.codeExample }}</code></pre>
+    </div>
+
+    <!-- Actions -->
+    <div class="actions" *ngIf="!revealed">
+      <button class="btn-reveal" (click)="reveal()">👁️ Voir la réponse</button>
+    </div>
+
+    <div class="actions answer-actions" *ngIf="revealed">
+      <p class="answer-label">Est-ce que tu savais ?</p>
+      <div class="answer-btns">
+        <button class="btn-known"   (click)="answer('KNOWN')">  ✅ Je savais</button>
+        <button class="btn-unknown" (click)="answer('UNKNOWN')">❌ Je ne savais pas</button>
+      </div>
+    </div>
+
+  </div>
+
+</div>

@@ -1,0 +1,39 @@
+<div class="config-container">
+
+  <div class="config-card">
+    <div class="config-icon">⚡</div>
+    <h1 class="config-title">Mode Simulation</h1>
+    <p class="config-subtitle">10 questions · 2 minutes par question</p>
+
+    <div class="config-form">
+      <label class="form-label">Catégorie</label>
+      <select class="form-select" [(ngModel)]="selectedCategory">
+        <option value="">🎲 Toutes les catégories (aléatoire)</option>
+        <option *ngFor="let cat of categories" [value]="cat.value">
+          {{ cat.label }}
+        </option>
+      </select>
+
+      <div class="config-info">
+        <div class="info-item">
+          <span class="info-icon">📋</span>
+          <span>10 questions aléatoires</span>
+        </div>
+        <div class="info-item">
+          <span class="info-icon">⏱️</span>
+          <span>2 minutes par question</span>
+        </div>
+        <div class="info-item">
+          <span class="info-icon">📊</span>
+          <span>Score et résumé à la fin</span>
+        </div>
+      </div>
+
+      <button class="btn-start" (click)="start()" [disabled]="isLoading">
+        <span *ngIf="!isLoading">🚀 Lancer la simulation</span>
+        <span *ngIf="isLoading">Chargement...</span>
+      </button>
+    </div>
+  </div>
+
+</div>

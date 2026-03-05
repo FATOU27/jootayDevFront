@@ -1,0 +1,54 @@
+<div class="results-container">
+
+  <!-- Score -->
+  <div class="score-card">
+    <p class="score-label-top">{{ scoreLabel }}</p>
+    <div class="score-circle">
+      <span class="score-number">{{ score }}</span>
+      <span class="score-total">/ {{ totalQuestions }}</span>
+    </div>
+    <p class="score-pct">{{ percentage }}% de réussite</p>
+
+    <div class="score-meta">
+      <span class="meta-item">⏱️ {{ formattedDuration }}</span>
+      <span class="meta-item" *ngIf="category">📂 {{ category }}</span>
+      <span class="meta-item" *ngIf="!category">📂 Toutes catégories</span>
+    </div>
+  </div>
+
+  <!-- Résumé question par question -->
+  <div class="summary">
+    <h2 class="summary-title">Résumé</h2>
+    <div class="summary-list">
+      <div
+        *ngFor="let q of questions; let i = index"
+        class="summary-item"
+        [class.known]="answers[i] === 'KNOWN'"
+        [class.unknown]="answers[i] === 'UNKNOWN'"
+      >
+        <span class="summary-icon">{{ answers[i] === 'KNOWN' ? '✅' : '❌' }}</span>
+        <span class="summary-question">{{ q.title }}</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Questions ratées -->
+  <div class="unknown-section" *ngIf="unknownQuestions.length > 0">
+    <h2 class="summary-title">À revoir ({{ unknownQuestions.length }})</h2>
+    <div class="unknown-list">
+      <div class="unknown-item" *ngFor="let q of unknownQuestions">
+        <p class="unknown-title">{{ q.title }}</p>
+        <p class="unknown-answer">{{ q.answer }}</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Actions -->
+  <div class="result-actions">
+    <button class="btn-retry" (click)="retry()">🔄 Nouvelle simulation</button>
+    <button class="btn-review" (click)="goToReview()" *ngIf="unknownQuestions.length > 0">
+      📚 Revoir les ratées
+    </button>
+  </div>
+
+</div>

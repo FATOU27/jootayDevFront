@@ -1,0 +1,211 @@
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 1.25rem 1.5rem;
+  margin-bottom: 0.75rem;
+  transition: box-shadow var(--transition), border-color var(--transition);
+}
+
+.card:hover {
+  box-shadow: var(--shadow);
+  border-color: #d1d5db;
+}
+
+/* ---- Header ---- */
+.card-header {
+  display: flex;
+  gap: 0.5rem;
+  margin-bottom: 0.75rem;
+}
+
+.badge {
+  padding: 0.2rem 0.6rem;
+  border-radius: 20px;
+  font-size: 0.7rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  font-family: 'JetBrains Mono', monospace;
+}
+
+.badge.category {
+  background: var(--accent-light);
+  color: var(--accent);
+}
+
+.badge.difficulty.junior {
+  background: var(--junior-bg);
+  color: var(--junior);
+}
+
+.badge.difficulty.mid {
+  background: var(--mid-bg);
+  color: var(--mid);
+}
+
+.badge.difficulty.senior {
+  background: var(--senior-bg);
+  color: var(--senior);
+}
+
+/* ---- Titre ---- */
+.card-title {
+  font-size: 0.975rem;
+  font-weight: 500;
+  color: var(--text);
+  margin-bottom: 1rem;
+  line-height: 1.55;
+}
+
+/* ---- Réponse ---- */
+.card-answer {
+  background: var(--surface-alt);
+  border-left: 3px solid var(--accent);
+  border-radius: 0 6px 6px 0;
+  padding: 1rem 1.25rem;
+  margin-bottom: 1rem;
+  color: var(--text);
+  font-size: 0.9rem;
+  line-height: 1.65;
+  animation: expand 0.2s ease;
+}
+
+@keyframes expand {
+  from { opacity: 0; transform: translateY(-4px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.card-answer p {
+  margin-bottom: 0.75rem;
+}
+
+.card-answer pre {
+  background: #1e1e2e;
+  color: #cdd6f4;
+  padding: 1rem 1.25rem;
+  border-radius: 6px;
+  overflow-x: auto;
+  font-size: 0.82rem;
+  line-height: 1.6;
+  margin-top: 0.75rem;
+}
+
+.card-answer code {
+  font-family: 'JetBrains Mono', monospace;
+}
+
+/* ---- Bouton ---- */
+.card-footer {
+  display: flex;
+  justify-content: flex-end;
+}
+
+.reveal-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  background: var(--accent);
+  color: #fff;
+  border: none;
+  border-radius: 6px;
+  padding: 0.45rem 1rem;
+  font-size: 0.85rem;
+  font-family: 'DM Sans', sans-serif;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background var(--transition), transform var(--transition);
+}
+
+.reveal-btn:hover {
+  background: var(--accent-hover);
+  transform: translateY(-1px);
+}
+
+.reveal-btn:active {
+  transform: translateY(0);
+}
+
+.reveal-btn.hide {
+  background: var(--surface-alt);
+  color: var(--text-muted);
+  border: 1px solid var(--border);
+}
+
+.reveal-btn.hide:hover {
+  background: var(--border);
+  color: var(--text);
+}
+
+/* ---- Statut card ---- */
+.card--known   { border-left: 3px solid var(--junior); }
+.card--unknown { border-left: 3px solid var(--senior); }
+
+.card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 0.75rem;
+}
+
+.badges { display: flex; gap: 0.5rem; }
+
+.status-indicator { flex-shrink: 0; }
+
+.status {
+  font-size: 0.72rem;
+  font-weight: 600;
+  font-family: 'JetBrains Mono', monospace;
+  padding: 0.2rem 0.55rem;
+  border-radius: 20px;
+}
+
+.status.known   { background: var(--junior-bg); color: var(--junior); }
+.status.unknown { background: var(--senior-bg); color: var(--senior); }
+
+/* ---- Progress actions ---- */
+.progress-actions {
+  margin-top: 1.25rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--border);
+}
+
+.progress-label {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  margin-bottom: 0.6rem;
+}
+
+.progress-btns {
+  display: flex;
+  gap: 0.6rem;
+}
+
+.btn-known,
+.btn-unknown {
+  flex: 1;
+  padding: 0.55rem 0;
+  border-radius: 6px;
+  font-size: 0.85rem;
+  font-family: 'DM Sans', sans-serif;
+  font-weight: 500;
+  cursor: pointer;
+  border: 1px solid var(--border);
+  background: var(--surface-alt);
+  color: var(--text-muted);
+  transition: all var(--transition);
+}
+
+.btn-known:hover,
+.btn-known.active {
+  background: var(--junior-bg);
+  border-color: var(--junior);
+  color: var(--junior);
+}
+
+.btn-unknown:hover,
+.btn-unknown.active {
+  background: var(--senior-bg);
+  border-color: var(--senior);
+  color: var(--senior);
+}

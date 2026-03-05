@@ -1,0 +1,199 @@
+.play-container {
+  max-width: 680px;
+  margin: 0 auto;
+  animation: fadeIn 0.3s ease;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(8px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ---- Header ---- */
+.play-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+  margin-bottom: 2rem;
+}
+
+.session-progress { flex: 1; }
+
+.progress-label {
+  font-size: 0.8rem;
+  font-family: 'JetBrains Mono', monospace;
+  color: var(--text-muted);
+  margin-bottom: 0.4rem;
+  display: block;
+}
+
+.progress-track {
+  height: 5px;
+  background: var(--border);
+  border-radius: 99px;
+  overflow: hidden;
+}
+
+.progress-fill {
+  height: 100%;
+  background: var(--accent);
+  border-radius: 99px;
+  transition: width 0.4s ease;
+}
+
+/* ---- Chrono ---- */
+.timer {
+  position: relative;
+  width: 56px;
+  height: 56px;
+  flex-shrink: 0;
+}
+
+.timer-ring {
+  width: 100%;
+  height: 100%;
+}
+
+.timer-text {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.75rem;
+  font-weight: 700;
+  font-family: 'JetBrains Mono', monospace;
+}
+
+/* ---- Question card ---- */
+.question-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 2rem;
+  animation: slideIn 0.25s ease;
+}
+
+@keyframes slideIn {
+  from { opacity: 0; transform: translateX(16px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+
+.question-badges {
+  display: flex;
+  gap: 0.5rem;
+  margin-bottom: 1.25rem;
+}
+
+.badge {
+  padding: 0.2rem 0.6rem;
+  border-radius: 20px;
+  font-size: 0.7rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  font-family: 'JetBrains Mono', monospace;
+}
+
+.badge.cat            { background: var(--accent-light); color: var(--accent); }
+.badge.diff.junior    { background: var(--junior-bg); color: var(--junior); }
+.badge.diff.mid       { background: var(--mid-bg); color: var(--mid); }
+.badge.diff.senior    { background: var(--senior-bg); color: var(--senior); }
+
+.question-title {
+  font-size: 1.15rem;
+  font-weight: 600;
+  color: var(--text);
+  line-height: 1.55;
+  margin-bottom: 1.75rem;
+}
+
+/* ---- Réponse ---- */
+.answer-block {
+  background: var(--surface-alt);
+  border-left: 3px solid var(--accent);
+  border-radius: 0 8px 8px 0;
+  padding: 1.25rem;
+  margin-bottom: 1.5rem;
+  font-size: 0.9rem;
+  line-height: 1.65;
+  animation: expand 0.2s ease;
+}
+
+@keyframes expand {
+  from { opacity: 0; transform: translateY(-4px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.answer-block pre {
+  background: #1e1e2e;
+  color: #cdd6f4;
+  padding: 1rem;
+  border-radius: 6px;
+  overflow-x: auto;
+  font-size: 0.82rem;
+  margin-top: 0.75rem;
+}
+
+/* ---- Actions ---- */
+.actions { display: flex; flex-direction: column; align-items: center; gap: 0.75rem; }
+
+.btn-reveal {
+  width: 100%;
+  padding: 0.875rem;
+  background: var(--accent);
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  font-size: 0.95rem;
+  font-weight: 600;
+  font-family: 'DM Sans', sans-serif;
+  cursor: pointer;
+  transition: background var(--transition), transform var(--transition);
+}
+
+.btn-reveal:hover {
+  background: var(--accent-hover);
+  transform: translateY(-1px);
+}
+
+.answer-label {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  align-self: flex-start;
+}
+
+.answer-btns {
+  display: flex;
+  gap: 0.75rem;
+  width: 100%;
+}
+
+.btn-known,
+.btn-unknown {
+  flex: 1;
+  padding: 0.75rem;
+  border-radius: 8px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  font-family: 'DM Sans', sans-serif;
+  cursor: pointer;
+  border: 1.5px solid;
+  transition: all var(--transition);
+}
+
+.btn-known {
+  background: var(--junior-bg);
+  border-color: var(--junior);
+  color: var(--junior);
+}
+
+.btn-known:hover { background: #bbf7d0; }
+
+.btn-unknown {
+  background: var(--senior-bg);
+  border-color: var(--senior);
+  color: var(--senior);
+}
+
+.btn-unknown:hover { background: #fecaca; }

@@ -1,1 +1,42 @@
-/* You can add global styles to this file, and also import other style files */
+/* ===== Google Fonts ===== */
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap');
+
+/* ===== Variables ===== */
+:root {
+  --bg:           #f5f4f0;
+  --surface:      #ffffff;
+  --surface-alt:  #f0eeea;
+  --border:       #e2dfd8;
+  --text:         #1c1917;
+  --text-muted:   #78716c;
+  --accent:       #2563eb;
+  --accent-hover: #1d4ed8;
+  --accent-light: #eff6ff;
+  --junior:       #16a34a;
+  --junior-bg:    #f0fdf4;
+  --mid:          #d97706;
+  --mid-bg:       #fffbeb;
+  --senior:       #dc2626;
+  --senior-bg:    #fef2f2;
+  --sidebar-w:    260px;
+  --radius:       10px;
+  --shadow:       0 1px 3px rgba(0,0,0,0.06), 0 4px 16px rgba(0,0,0,0.04);
+  --transition:   0.2s ease;
+}
+
+/* ===== Reset ===== */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { font-size: 16px; }
+
+body {
+  font-family: 'DM Sans', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.6;
+  min-height: 100vh;
+}
+
+code, pre {
+  font-family: 'JetBrains Mono', monospace;
+}
